@@ -1,4 +1,4 @@
-from jsonschema import validate
+from jsonschema import validate, FormatChecker
 from schemas.booking_schema import booking_schema
 
 def test_booking_schema(base_url, api_sessions):
@@ -16,4 +16,4 @@ def test_booking_schema(base_url, api_sessions):
     assert get_response_by_id.status_code == 200
     booking_data=get_response_by_id.json()
 
-    validate(instance=booking_data,schema=booking_schema)
+    validate(instance=booking_data,schema=booking_schema,format_checker=FormatChecker())
