@@ -2,13 +2,19 @@ booking_schema = {
     'type':'object',
     'properties': {
         'firstname':{
-            'type':'string'
+            'type':'string',
+            'minLength':1,
+            'maxLength':50
         },
         'lastname':{
-            'type':'string'
+            'type':'string',
+            'minLength':1,
+            'maxLength':50
         },
         'totalprice':{
-            'type':'integer'
+            'type':'integer',
+            'minimum':0,
+            'maximum':10000
         },
         'depositpaid':{
             'type':'boolean'
@@ -17,11 +23,13 @@ booking_schema = {
             'type':'object',
             'properties':{
                 'checkin':{
-                    'type':'string'
+                    'type':'string',
+                    'format':'date'
                 },
         
                 'checkout':{
-                    'type':'string'
+                    'type':'string',
+                    'format':'date'
                 }
             },
             'required':[
@@ -30,7 +38,9 @@ booking_schema = {
             ]
         },
         'additionalneeds':{
-            'type':'string'
+            'type':'string',
+            'minLength':1,
+            'maxLength':50
         },
     },
     'required':[
@@ -38,7 +48,6 @@ booking_schema = {
         'lastname',
         'totalprice',
         'depositpaid',
-        'bookingdates',
-        'additionalneeds'
+        'bookingdates'
     ]
 }
